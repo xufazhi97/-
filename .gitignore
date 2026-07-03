@@ -1,0 +1,9 @@
+﻿# rtk
+.rtk/
+node_modules/
+.DS_Store
+Thumbs.db
+
+# local worktrees
+work/
+
