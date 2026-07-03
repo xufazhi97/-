@@ -1,0 +1,41 @@
+name: 'GitHub ↔ Linear PR Sync'
+description: 'Find Linear issue IDs in PR titles/bodies and post a comment on each linked issue.'
+author: 'xufazhi97'
+branding:
+  icon: 'link'
+  color: 'blue'
+
+inputs:
+  linear-api-key:
+    description: 'Linear API key (https://linear.app/settings/api). Required.'
+    required: true
+  linear-api-url:
+    description: 'Override Linear API URL. Defaults to https://api.linear.app/graphql.'
+    required: false
+    default: 'https://api.linear.app/graphql'
+  issue-prefixes:
+    description: 'Comma-separated Linear team key prefixes to recognise (e.g. "ENG,ABC").'
+    required: false
+    default: 'ENG'
+  comment-on:
+    description: 'Which PR events trigger a comment: opened,edited,reopened,closed,merged,all.'
+    required: false
+    default: 'opened,edited,reopened,closed'
+  skip-drafts:
+    description: 'Skip draft PRs.'
+    required: false
+    default: 'true'
+  bot-name:
+    description: 'Identifier used in the comment footer to detect previously-posted comments.'
+    required: false
+    default: 'github-linear-pr'
+
+outputs:
+  linked-issues:
+    description: 'JSON array of Linear issue IDs that were linked to this PR.'
+  skipped-reason:
+    description: 'If the action did nothing, a short reason why (e.g. "draft", "no-ids").'
+
+runs:
+  using: 'node20'
+  main: 'src/index.mjs'

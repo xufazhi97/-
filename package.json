@@ -1,0 +1,19 @@
+{
+  "name": "github-linear-pr",
+  "version": "0.1.0",
+  "description": "GitHub Action that links pull requests to Linear issues by ID.",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@actions/core": "^1.11.1",
+    "@actions/github": "^6.0.0"
+  },
+  "devDependencies": {
+    "vitest": "^2.1.0"
+  }
+}

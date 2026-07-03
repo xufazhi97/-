@@ -1,9 +1,9 @@
-﻿# rtk
+# rtk
 .rtk/
 node_modules/
+coverage/
 .DS_Store
 Thumbs.db
 
 # local worktrees
 work/
-
